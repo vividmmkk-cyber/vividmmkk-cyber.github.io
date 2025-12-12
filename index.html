@@ -855,13 +855,9 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
   border-left:2px solid var(--accent);background:var(--paper);flex-wrap:wrap}
 .vs-bag-t{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
 .vs-bag-d{font-size:9.5px;letter-spacing:.02em;color:var(--muted)}
-/* ===== 2026-12-12 개선안 3가지(우리 몫) — ① TODAY UPDATE 이름별 골고루 · ② 첫 화면 히어로 높이 · ③ 찜 공유 링크 누락 안내 =====
+/* ===== 2026-12-12 개선안(우리 몫) — ② 첫 화면 히어로 높이 · ③ 찜 공유 링크 판매 종료 안내 =====
+   2026-12-12 지은님 요청으로 ① TODAY UPDATE 이름 묶기·'외 N색' 배지는 원래(최신순 12칸)대로 되돌렸다.
    색은 테마 변수(--ink·--line·--accent·--paper·--muted)만 쓴다. */
-.card .cmore{position:absolute;top:46px;right:6px;z-index:4;pointer-events:auto;cursor:pointer;
-  padding:4px 7px;background:rgba(11,11,13,.62);color:#fff;font-size:8.5px;letter-spacing:.08em;
-  font-weight:500;line-height:1;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.card .cmore:active{background:rgba(11,11,13,.84)}
-body.admin-on .card .cmore{top:88px}
 .sn-more{margin-left:8px;font-size:10px;letter-spacing:.02em;color:var(--accent);border:0;border-bottom:1px solid currentColor;
   background:none;padding:0 0 1px;cursor:pointer;font-family:inherit;line-height:1.5}
 .sn-list{margin:7px 0 0;padding:0;list-style:none;display:none}
@@ -1185,12 +1181,12 @@ body.admin-on .card .cmore{top:88px}
     var groups = [
       ['chanel','샤넬'],
       ['miumiu','miu miu','미우미우'],
-      ['louisvuitton','louis vuitton','루이비통','lv'],
+      ['louisvuitton','louis vuitton','루이비통','lv','엘브이'],
       ['hermes','hermès','에르메스'],
       ['dior','디올','cd','크리스찬디올'],
       ['prada','프라다'],
       ['celine','céline','셀린느','셀린'],
-      ['saintlaurent','saint laurent','생로랑','ysl'],
+      ['saintlaurent','saint laurent','생로랑','ysl','입생로랑','이브생로랑'],
       ['moncler','몽클레어','몽클레르'],
       ['maisonmargiela','maison margiela','메종마르지엘라','마르지엘라'],
       ['bottegaveneta','bottega veneta','보테가베네타','보테가','bv'],
@@ -1294,6 +1290,13 @@ body.admin-on .card .cmore{top:88px}
       ['레이디','레이디백','레이디 디올','lady','ladydior'],
       ['미니','미니백','mini','minibag'],
       ['지갑','반지갑','장지갑','wallet']
+      /* 2026-12-12 개선 #2: 손님이 실제로 치는 다른 말 6줄.
+         목도리·스카프→머플러 / 입생로랑·이브생로랑→생로랑(위 브랜드 줄) / 엘브이→루이비통(위 줄)
+         여성가방→가방 / 비니→모자 / 귀걸이→이어링. 전에는 이 말로 치면 0건이었다. */
+      ['머플러','목도리','스카프','muffler','scarf'],
+      ['가방','여성가방','핸드백','handbag'],
+      ['모자','비니','beanie'],
+      ['이어링','귀걸이','earring']
     ];
     var map = {};
     for(var i=0;i<groups.length;i++){
@@ -2985,73 +2988,21 @@ body.admin-on .card .cmore{top:88px}
     }
     return firstChunkP;
   }
-  function todayPick(list){
-    var live = keepLive(list || []);
-    if(!live.length) return [];
-    var lday = dayKey(live[0].t || 0);
-    var groups = {}, order = [], brandNames = {}, brandOrder = [], older = [], i, k, b;
-    function keyOf(p){ return String(p.n || '').trim() || String(p.i); }
-    function brandOf(p){ return String(p.b || '').trim() || '_'; }
-    function noteBrand(bn, key){
-      if(!brandNames[bn]){ brandNames[bn] = []; brandOrder.push(bn); }
-      if(brandNames[bn].indexOf(key) < 0) brandNames[bn].push(key);
-    }
-    /* 오늘 올라온 신상만 12칸 후보 — 어제 이전 상품이 '오늘 업데이트'에 섞이지 않게 */
-    for(i=0;i<live.length;i++){
-      var p = live[i], key = keyOf(p);
-      if(dayKey(p.t || 0) !== lday){ older.push(p); continue; }
-      if(!groups[key]){ groups[key] = {items: [], tw: 0}; order.push(key); }
-      groups[key].items.push(p);
-      groups[key].tw++;
-      noteBrand(brandOf(p), key);
-    }
-    /* 브랜드 → 이름 순으로 번갈아 늘어놓아 같은 브랜드가 연달아 나오지 않게 한다 */
-    var names = [], maxN = 0;
-    for(b=0;b<brandOrder.length;b++) maxN = Math.max(maxN, brandNames[brandOrder[b]].length);
-    for(k=0;k<maxN;k++){
-      for(b=0;b<brandOrder.length;b++){
-        if(brandNames[brandOrder[b]][k]) names.push(brandNames[brandOrder[b]][k]);
-      }
-    }
-    var used = {}, out = [];
-    while(out.length < 12 && names.length){
-      var added = false;
-      for(i=0;i<names.length && out.length<12;i++){
-        var g = groups[names[i]], j = used[names[i]] || 0;
-        if(j >= g.items.length) continue;
-        used[names[i]] = j + 1;
-        /* '외 N색'은 오늘 올라온 같은 이름의 개수로 센다 */
-        out.push({p: g.items[j], more: (j === 0 && g.tw >= 3) ? g.tw - 1 : 0});
-        added = true;
-      }
-      if(!added) break;
-    }
-    /* 오늘 신상이 12개보다 적은 날에는 어제 이전 상품으로 채운다 */
-    for(i=0;i<older.length && out.length<12;i++) out.push({p: older[i], more: 0});
-    return out;
-  }
   function loadRails(){
     return firstChunk().then(function(list){
-      var picks = todayPick(list);
-      var news = picks.map(function(x){ return x.p; });
+      /* 2026-12-13: 1번 비비드와 같이 TODAY UPDATE 를 원래(최신순 12칸)대로 되돌린다.
+         이름 묶기·'외 N색' 배지는 지은님이 빼라고 해서 없앴다(사진·이름·정렬 규칙은 그대로). */
+      var news = keepLive(list).slice(0, 12);
       todayItems = news;
-      el('todayGrid').innerHTML = picks.map(function(x,i){ return cardHTML(x.p, i, x.more || 0); }).join('');
+      el('todayGrid').innerHTML = news.map(function(p,i){ return cardHTML(p,i); }).join('');
       var t = news.length ? (news[0].t || 0) : 0;
       var d = t ? new Date(t*1000) : null;
-      el('todayDate').textContent = d ? ((d.getMonth()+1)+'.'+d.getDate()+' 업데이트') : '';
+      el('todayDate').textContent = d ? ((d.getMonth()+1)+'.'+d.getDate()+' 업데이트 · 최신순') : '최신순';
       if(!todayBound){
         todayBound = true;
         el('todayGrid').addEventListener('click', function(e){
           var pgBtnT = e.target.closest ? e.target.closest('[data-pg]') : null;
           if(pgBtnT){ e.preventDefault(); e.stopPropagation(); vsPage(pgBtnT); return; }
-          /* 2026-12-12 개선 #1: '외 N색' 배지를 누르면 같은 이름의 다른 상품을 모두 보여 준다 */
-          var cmoreBtn = e.target.closest ? e.target.closest('[data-cmore]') : null;
-          if(cmoreBtn){
-            e.preventDefault(); e.stopPropagation();
-            var cname = cmoreBtn.getAttribute('data-cmore') || '';
-            if(cname){ if(isInput){ isInput.value = cname; isSync(); } runSearchInline(cname); syncSearchHash(true); }
-            return;
-          }
           if(ADMIN && SEL_MODE){
             var selTd = e.target.closest('.card');
             if(selTd){ e.preventDefault(); e.stopPropagation(); selToggleNode(selTd); return; }
@@ -3109,6 +3060,18 @@ body.admin-on .card .cmore{top:88px}
   /* 가방 탭 세부 품목(2026-12-07 개선 #2) — 검색 색인의 가방 품목 태그로 바로 걸러 보여 준다 */
   var BAG_GROUP = '가방';
   var BAG_SUBS = ['토트백', '숄더백', '크로스백', '백팩', '버킷백', '클러치', '호보백'];
+  /* 2026-12-12 개선 #1: 의류·신발 탭에도 가방과 같은 하위 품목 칩 — 검색 색인의 품목 태그(r[9])로 걸러 본다.
+     의류·신발은 이름이 '{브랜드} 의류'처럼 품목이 빠져 있어, 칩이 없으면 13,871건을 끝없이 스크롤해야 했다. */
+  var CLOTHES_GROUP = '의류';
+  var SHOES_GROUP = '신발';
+  var CLOTHES_SUBS = ['패딩', '니트', '자켓', '코트', '셔츠', '원피스', '베스트', '팬츠'];
+  var SHOES_SUBS = ['로퍼', '부츠', '앵클부츠', '스니커즈', '플랫', '뮬', '슬리퍼', '메리제인'];
+  function itemSubsOf(group){
+    if(group === BAG_GROUP) return BAG_SUBS;
+    if(group === CLOTHES_GROUP) return CLOTHES_SUBS;
+    if(group === SHOES_GROUP) return SHOES_SUBS;
+    return null;
+  }
   /* 폰 폭(384px)에서도 5개가 한눈에 보이도록 세부 품목 버튼에만 쓰는 줄인 이름.
      누를 때 넘기는 값은 위의 실제 품목 이름 그대로라 META.groups 조회는 달라지지 않는다. */
   var ACC_SUB_SHORT = {'지갑·파우치':'지갑·파우치', '목걸이·반지·팔찌·브로치·귀걸이':'주얼리',
@@ -3151,15 +3114,17 @@ body.admin-on .card .cmore{top:88px}
           return '<button class="tab'+(state.group===s?' active':'')+'" data-group="'+esc(s)+'" title="'+esc(s)+'">'+esc(accSubShort(s))+'</button>';
         }).join('');
         subEl.innerHTML = html;
-      } else if(state.group === BAG_GROUP){
-        /* 2026-12-07 개선 #2: 가방도 세부 품목 줄을 보여 준다 — 누르면 그 품목만 검색 결과로 */
-        subEl.classList.remove('hide');
-        var bagOn = (state.mode === 'search' && state.sGroup === 'bag') ? state.q : '';
-        var bhtml = '<button class="tab'+(bagOn ? '' : ' active')+'" data-bag="" title="가방 전체">전체</button>';
-        bhtml += BAG_SUBS.map(function(s){
-          return '<button class="tab'+(bagOn===s?' active':'')+'" data-bag="'+esc(s)+'" title="'+esc(s)+'">'+esc(s)+'</button>';
+      } else if(itemSubsOf(state.group)){
+        /* 2026-12-07 개선 #2(가방) → 2026-12-12 개선 #1: 의류·신발도 같은 줄을 보여 준다 — 누르면 그 품목만 검색 결과로 */
+        var subs = itemSubsOf(state.group);
+        var subKey = groupKeyOf(state.group);
+        var subOn = (state.mode === 'search' && state.sGroup === subKey) ? state.q : '';
+        var shtml = '<button class="tab'+(subOn ? '' : ' active')+'" data-bag="" data-g="'+esc(state.group)+'" title="'+esc(state.group)+' 전체">전체</button>';
+        shtml += subs.map(function(s){
+          return '<button class="tab'+(subOn===s?' active':'')+'" data-bag="'+esc(s)+'" data-g="'+esc(state.group)+'" title="'+esc(s)+'">'+esc(s)+'</button>';
         }).join('');
-        subEl.innerHTML = bhtml;
+        subEl.classList.remove('hide');
+        subEl.innerHTML = shtml;
       } else {
         subEl.classList.add('hide');
         subEl.innerHTML = '';
@@ -3623,18 +3588,19 @@ body.admin-on .card .cmore{top:88px}
   }
   /* 2026-12-07 개선 #2: 가방 탭 세부 품목(토트백·크로스백…) — 그 품목만 검색 결과로 보여 준다.
      검색 색인 r[9] 품목 태그와 아래 ALIAS(토트↔토트백 등)가 함께 걸린다. */
-  function bagSubSearch(label){
+  function bagSubSearch(label){ itemSubSearch(label, BAG_GROUP); }
+  function itemSubSearch(label, group){
     if(!META) return;
     if(!label){
-      /* 검색 중에 눌렀으면 검색을 끝내고 가방 전체 목록으로 (검색 탭은 필터라 그냥 두면 검색이 남는다) */
+      /* 검색 중에 눌렀으면 검색을 끝내고 그 대분류 전체 목록으로 (검색 탭은 필터라 그냥 두면 검색이 남는다) */
       state.mode = 'feed'; state.q = '';
-      selectGroup(BAG_GROUP); return;
+      selectGroup(group); return;
     }
     if(isInput){ isInput.value = label; isSync(); }
     runSearchInline(label, true);
-    state.sGroup = 'bag';
+    state.sGroup = groupKeyOf(group);
     state.sBrand = null; state.brand = null; state.cat = null;
-    state.group = BAG_GROUP;
+    state.group = group;
     renderTabs(); renderCatMenu(); renderBrands();
     syncSearchHash(true);
   }
@@ -3658,7 +3624,7 @@ body.admin-on .card .cmore{top:88px}
   });
   if(el('subTabs')) el('subTabs').addEventListener('click', function(e){
     var b = e.target.closest('[data-bag]');
-    if(b){ bagSubSearch(b.getAttribute('data-bag') || ''); return; }
+    if(b){ itemSubSearch(b.getAttribute('data-bag') || '', b.getAttribute('data-g') || BAG_GROUP); return; }
     var t = e.target.closest('[data-group]'); if(!t) return;
     selectGroup(t.dataset.group);
   });
@@ -4049,7 +4015,7 @@ body.admin-on .card .cmore{top:88px}
     if(i < 6) return 'loading="eager"';
     return 'loading="lazy"';
   }
-  function cardHTML(p, i, more){
+  function cardHTML(p, i){
     if(p && p.i && p.m && p.m.length) VS_CARDS[String(p.i)] = p;
     var n = (p.m || []).length;
     /* 2026-12-02 개선 #6: 같은 이름의 상품을 카드에서 구분할 수 있게
@@ -4066,7 +4032,6 @@ body.admin-on .card .cmore{top:88px}
         '<img '+imgLoadAttrs(i)+' decoding="async" alt="'+esc(p.n)+'" src="'+esc(thumb(covOf(p)))+'" onload="this.classList.add(\'loaded\')" onerror="retryImg(this)">'+
         (isNewProduct(p) ? '<span class="new-badge">NEW</span>' : '')+
         '<span class="brand-badge">'+esc(p.b||'')+'</span>'+
-        (more ? '<span class="cmore" data-cmore="'+esc(p.n)+'" role="button" aria-label="같은 이름 '+(more+1)+'개 모두 보기">외 '+more+'색</span>' : '')+
         vsCardNav(p)+(n>1 ? '<span class="thumb-count"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h11v11H4z" opacity=".55"/><path d="M9 9h11v11H9z"/></svg>'+n+'</span>' : '')+
         (ADMIN ? '<span class="adm-del" data-del="'+esc(p.i)+'" role="button" aria-label="삭제">삭제</span>'+
                  '<span class="adm-move" data-move="'+esc(p.i)+'" role="button" aria-label="게시판 이동">이동</span>'+
@@ -4904,6 +4869,8 @@ body.admin-on .card .cmore{top:88px}
   var VSPICK = {};                                   /* 상품id → 손님이 고른 사이즈 표기 */
   var VS_CARDS = {};                                  /* 상품id → 카드 상품(오늘 업데이트·목록 공통) */
   var VS_SHOE_DEF = [35, 36, 37, 38, 39, 40];        /* 신발 기본: 35(225)~40(250) */
+  /* 상품에 적힌 사이즈 문자열을 알아보는 데만 쓰는 대조표. 화면에는 숫자를 절대 표시하지 않는다
+     (2026-12-12 지은님: "sml 55 66 77 되어있는데 55 66 77 빼줘 다 앞으로도 넣지말고"). */
   var VS_CLOTHES_KR = { XS: '44', S: '55', M: '66', L: '77', XL: '88', XXL: '99' };
   var VS_CLOTHES_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
@@ -4944,10 +4911,10 @@ body.admin-on .card .cmore{top:88px}
       }
       for(i = 0; i < VS_CLOTHES_ORDER.length; i++){
         k = VS_CLOTHES_ORDER[i];
-        if(found[k]) out.push({ v: k, t: k + ' (' + VS_CLOTHES_KR[k] + ')' });
+        if(found[k]) out.push({ v: k, t: k });
       }
       if(!out.length){
-        out.push({ v: 'S', t: 'S (55)' }, { v: 'M', t: 'M (66)' }, { v: 'L', t: 'L (77)' });
+        out.push({ v: 'S', t: 'S' }, { v: 'M', t: 'M' }, { v: 'L', t: 'L' });
       }
       return out;
     }
@@ -6013,8 +5980,24 @@ body.admin-on .card .cmore{top:88px}
     }catch(e){ return false; }
   })();
   /* 로컬 파일·localhost 미리보기는 세지 않는다(검증이 실제 통계를 오염시키지 않게) */
+
+  /* 2026-12-13 지은님: 테스트·검증 접속은 통계에서 뺀다.
+     주소에 ?notrack=1 이 있거나 localStorage/sessionStorage 에 vv_notrack=1 플래그가 있으면
+     방문자·유입경로·지역·상품조회(mantledb.sh) 를 아예 보내지 않는다.
+     정적 페이지(/p/, /browse/)의 /stat.js 도 같은 규칙·같은 플래그를 쓴다. */
+  var STAT_NOTRACK = (function(){
+    try{
+      if(/(^|[?&])notrack=1(&|$)/.test(String(location.search || ''))){ try{ sessionStorage.setItem('vv_notrack', '1'); }catch(e){} return true; }
+      if(/(^|[?&#])notrack=1(&|$)/.test(String(location.hash || ''))){ try{ sessionStorage.setItem('vv_notrack', '1'); }catch(e){} return true; }
+      if(localStorage.getItem('vv_notrack') === '1') return true;
+      if(sessionStorage.getItem('vv_notrack') === '1') return true;
+    }catch(e){}
+    return false;
+  })();
+
   var STAT_LIVE = (function(){
     try{
+      if(STAT_NOTRACK) return false;
       if(STAT_BOT) return false;
       if(location.protocol !== 'http:' && location.protocol !== 'https:') return false;
       return !/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname);
