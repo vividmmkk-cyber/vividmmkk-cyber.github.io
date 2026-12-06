@@ -100,9 +100,9 @@ a{color:inherit;text-decoration:none}
 .badge.on{display:block}
 
 /* ---------------- drawer ---------------- */
-.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(2px);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.drawer-bg{position:fixed;inset:0;background:rgba(0,0,0,.28);backdrop-filter:blur(2px);z-index:129;opacity:0;pointer-events:none;transition:.25s}
 .drawer-bg.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:84%;max-width:360px;background:#fff;z-index:81;transform:translateX(-102%);
+.drawer{position:fixed;top:0;left:0;bottom:0;width:84%;max-width:360px;background:#fff;z-index:130;transform:translateX(-102%);
   transition:transform .28s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
 .drawer.on{transform:translateX(0)}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
@@ -113,6 +113,24 @@ a{color:inherit;text-decoration:none}
 .drawer a.dl:active{background:#f7f7f7}
 .drawer a.dl .n{font-size:10px;color:#b4b4b4;letter-spacing:.06em}
 .drawer a.dl.top{font-weight:400;color:var(--ink)}
+.drawer button.dl-acc{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;font-size:13.5px;font-weight:500;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer;border-top:1px solid #f4f4f2}
+.drawer button.dl-acc:active{background:#f7f7f7}
+.drawer button.dl-acc .acc-r{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:400;color:#999}
+.drawer button.dl-acc .acc-chev{display:inline-block;transition:transform .2s;font-size:11px;color:#888}
+.drawer button.dl-acc.on .acc-chev{transform:rotate(180deg)}
+.drawer .dl-panel{display:none;background:#fafaf9;padding:2px 0 6px}
+.drawer .dl-panel.on{display:block}
+.drawer button.dl-sub{width:100%;display:flex;align-items:center;justify-content:space-between;padding:11px 20px 11px 30px;font-size:13px;font-weight:400;color:#333;background:none;border:0;text-align:left;cursor:pointer}
+.drawer button.dl-sub:active{background:#f0f0ee}
+.drawer button.dl-sub .acc-r{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#999}
+.drawer button.dl-sub .acc-chev{display:inline-block;transition:transform .2s;font-size:10px;color:#888}
+.drawer button.dl-sub.on .acc-chev{transform:rotate(180deg)}
+.drawer .dl-subpanel{display:none;background:#f4f4f2;padding:2px 0 4px}
+.drawer .dl-subpanel.on{display:block}
+.drawer .dl-panel a.dl{padding:10px 20px 10px 32px;font-size:12.5px}
+.drawer .dl-subpanel a.dl{padding:9px 20px 9px 42px;font-size:12.5px}
+.tabs.subtabs{margin-top:6px;padding-top:6px;border-top:1px solid #f0f0ee}
+.tabs.subtabs.hide{display:none}
 .drawer .kakao-line{margin:26px 20px 0;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:0;
   background:var(--kakao-bg);color:var(--kakao);font-size:12px;font-weight:700;letter-spacing:.02em}
 .drawer .kakao-line svg{width:15px;height:15px}
@@ -124,7 +142,8 @@ a{color:inherit;text-decoration:none}
 .sp-row{display:flex;align-items:center;gap:10px}
 .sp input{flex:1;border:0;border-bottom:1px solid var(--ink);background:none;outline:0;padding:11px 2px;font-size:14px;font-family:inherit;letter-spacing:.02em;border-radius:0}
 .sp input::placeholder{color:#b5b5b5;font-weight:300}
-.sp-close{width:34px;height:34px;display:grid;place-items:center;color:var(--muted);font-size:17px}
+.sp-close{width:44px;height:44px;min-width:44px;display:grid;place-items:center;color:var(--ink);font-size:22px;font-weight:600;line-height:1;background:#f0f0ee;border-radius:50%;position:relative;z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.04) inset}
+.sp-close:active{background:#e4e4e0}
 .sp-res{max-height:62vh;overflow-y:auto;margin-top:10px}
 .sp-hint{font-size:11px;color:var(--muted);padding:12px 2px}
 
@@ -694,7 +713,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-media">
-        <img class="hero-img" id="heroImg" alt="샤넬 체인 백과 흰 백합 — 비비드마켓 셀렉티드 럭셔리 컬렉션" src="assets/hero.jpg">
+        <img class="hero-img" id="heroImg" alt="샤넬 체인 백과 흰 백합 — 비비드 셀렉티드 럭셔리 컬렉션" src="assets/hero.jpg">
         <div class="hero-veil"></div>
       </div>
       <div class="hero-copy">
@@ -756,6 +775,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     <div class="cat-head">
       <div class="cat-title"><h2 id="catName">ALL ITEMS</h2><span class="c" id="catCount"></span></div>
       <nav class="tabs" id="tabs" aria-label="대분류"></nav>
+      <nav class="tabs subtabs hide" id="subTabs" aria-label="세부 품목"></nav>
       <div class="brands hide" id="brands" aria-label="브랜드"></div>
       <div class="brands sfilters hide" id="searchFilters" aria-label="검색 필터"></div>
       <button type="button" class="cat-hint hide" id="walletHint" aria-label="지갑 상품은 지갑·잡화 탭으로 이동"></button>
@@ -1019,9 +1039,9 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   var DEL_ORDER = [];
   var DEL_ITEM = {};                              // 게시번호 → {n, x} (안내 화면의 이름·카테고리)
   var ADMIN = /(?:[?&])admin=1(?:&|$)/.test(location.search) || location.hash === '#admin';
-  var GH_REPO = 'vividmmkk-cyber/vividmmkk-cyber.github.io', GH_BRANCH = 'main';
+  var GH_REPO = '6vividmk-ui/6vividmk-ui.github.io', GH_BRANCH = 'main';
   /* ---------------- 브라우저 탭 제목 (2026-12-03 개선 #2) ----------------
-     상세를 열면 "상품명 · 브랜드 | VIVID", 검색 중에는 "검색: 검색어 | VIVID",
+     상세를 열면 "상품명 · 브랜드 | VIVID MARKET", 검색 중에는 "검색: 검색어 | VIVID MARKET",
      홈·카탈로그로 돌아오면 원래 제목으로 되돌린다. */
   var BASE_TITLE = 'VIVID MARKET 비비드마켓 | 셀렉티드 럭셔리 쇼룸';
   function viewTitle(){
@@ -1162,10 +1182,8 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   /* 2026-12-03 지은님 고정: 가방은 색상 표기 전면 금지(목록·상세·상품명 모두) —
      데이터에 색상이 남아 있어도 가방 카드에서는 절대 그리지 않는다. */
   function colorText(p){
-    if(!p || p.s === 'bag' || p.c === '가방') return '';
-    if(!p.k) return '';
-    var s = Object.prototype.toString.call(p.k) === '[object Array]' ? p.k.join(' / ') : String(p.k);
-    return s.trim();
+    /* 2026-12-06 지은님 고정: 컬러 표기는 카드·목록·상세 스펙 어디에도 쓰지 않는다(전 상품). */
+    return '';
   }
   var DATA_V = '';
   /* 한 번 실패하면 0.8초 뒤 한 번 더 시도한다(2026-12-03 개선 #3 — 한 번의 실패로 화면이 멈추지 않게) */
@@ -1398,15 +1416,49 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     html += '<a class="dl top" href="#" data-group="전체">전체 상품 <span class="n">'+META.total.toLocaleString('en-US')+'</span></a>';
     html += '<a class="dl top" href="#" data-wish="1">찜한 상품 <span class="n">'+wish.length+'</span></a>';
     html += '<a class="dl" href="#" data-wish-share="1"><span>찜 목록 공유 링크 복사</span><span class="n">SHARE</span></a>';
-    META.groups.forEach(function(g){
-      html += '<div class="drawer-sec">'+esc(g.label)+'</div>';
+    html += '<div class="drawer-sec">Category</div>';
+    var topKeys = ['bag', 'clothes', 'shoes'];
+    var accOrder = ['wallet', 'jewelry', 'hat', 'watch', 'belt'];
+    var byKey = {};
+    META.groups.forEach(function(g){ byKey[g.key] = g; });
+    topKeys.forEach(function(k){
+      var g = byKey[k];
+      if(!g) return;
+      html += '<button type="button" class="dl-acc" data-acc="'+esc(g.key)+'"><span>'+esc(g.label)+'</span><span class="acc-r"><span>'+g.count.toLocaleString('en-US')+'</span><span class="acc-chev">▾</span></span></button>';
+      html += '<div class="dl-panel" data-acc-panel="'+esc(g.key)+'">';
       html += '<a class="dl" href="#" data-group="'+esc(g.label)+'"><span>'+esc(g.label)+' 전체</span><span class="n">'+g.count.toLocaleString('en-US')+'</span></a>';
       g.cats.forEach(function(slug){
         var c = CATS[slug];
         if(!c) return;
         html += '<a class="dl" href="#" data-cat="'+esc(slug)+'" data-group="'+esc(g.label)+'"><span>'+esc(c.label)+'</span><span class="n">'+c.count.toLocaleString('en-US')+'</span></a>';
       });
+      html += '</div>';
     });
+    var accTotal = 0;
+    var accGroups = [];
+    accOrder.forEach(function(k){ if(byKey[k]){ accGroups.push(byKey[k]); accTotal += byKey[k].count; } });
+    META.groups.forEach(function(g){
+      if(topKeys.indexOf(g.key) < 0 && accOrder.indexOf(g.key) < 0){
+        accGroups.push(g);
+        accTotal += g.count;
+      }
+    });
+    if(accGroups.length){
+      html += '<button type="button" class="dl-acc" data-acc="acc-etc"><span>악세사리 외</span><span class="acc-r"><span>'+accTotal.toLocaleString('en-US')+'</span><span class="acc-chev">▾</span></span></button>';
+      html += '<div class="dl-panel" data-acc-panel="acc-etc">';
+      accGroups.forEach(function(g){
+        html += '<button type="button" class="dl-sub" data-sub="'+esc(g.key)+'"><span>'+esc(g.label)+'</span><span class="acc-r"><span>'+g.count.toLocaleString('en-US')+'</span><span class="acc-chev">▾</span></span></button>';
+        html += '<div class="dl-subpanel" data-sub-panel="'+esc(g.key)+'">';
+        html += '<a class="dl" href="#" data-group="'+esc(g.label)+'"><span>'+esc(g.label)+' 전체</span><span class="n">'+g.count.toLocaleString('en-US')+'</span></a>';
+        g.cats.forEach(function(slug){
+          var c = CATS[slug];
+          if(!c) return;
+          html += '<a class="dl" href="#" data-cat="'+esc(slug)+'" data-group="'+esc(g.label)+'"><span>'+esc(c.label)+'</span><span class="n">'+c.count.toLocaleString('en-US')+'</span></a>';
+        });
+        html += '</div>';
+      });
+      html += '</div>';
+    }
     html += '<a class="kakao-line" href="'+KAKAO+'" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.6 4.7 4.1 6.2l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.4.1.9.1 1.3.1 5.1 0 9.2-3.2 9.2-7.5S17.1 3 12 3z"/></svg>카카오톡으로 문의하기</a>';
     el('drawerBody').innerHTML = html;
   }
@@ -1415,9 +1467,34 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   function openDrawer(){ el('drawer').classList.add('on'); el('drawerBg').classList.add('on'); }
   function closeDrawer(){ el('drawer').classList.remove('on'); el('drawerBg').classList.remove('on'); }
   el('menuBtn').addEventListener('click', openDrawer);
+  /* 2026-12-06: 상세 화면 상단 삼선(≡) — 위임 방식이라 상세가 다시 그려져도 항상 동작한다 */
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('#dMenu') : null;
+    if(b){ e.preventDefault(); openDrawer(); }
+  });
   el('drawerClose').addEventListener('click', closeDrawer);
   el('drawerBg').addEventListener('click', closeDrawer);
   el('drawerBody').addEventListener('click', function(e){
+    var acc = e.target.closest('button.dl-acc');
+    if(acc){
+      var key = acc.dataset.acc;
+      var panel = el('drawerBody').querySelector('[data-acc-panel="'+key+'"]');
+      var wasOn = acc.classList.contains('on');
+      el('drawerBody').querySelectorAll('button.dl-acc.on').forEach(function(b){ b.classList.remove('on'); });
+      el('drawerBody').querySelectorAll('.dl-panel.on').forEach(function(p){ p.classList.remove('on'); });
+      if(!wasOn && panel){ acc.classList.add('on'); panel.classList.add('on'); }
+      return;
+    }
+    var sub = e.target.closest('button.dl-sub');
+    if(sub){
+      var sk = sub.dataset.sub;
+      var sp = el('drawerBody').querySelector('[data-sub-panel="'+sk+'"]');
+      var wasSubOn = sub.classList.contains('on');
+      el('drawerBody').querySelectorAll('button.dl-sub.on').forEach(function(b){ b.classList.remove('on'); });
+      el('drawerBody').querySelectorAll('.dl-subpanel.on').forEach(function(p){ p.classList.remove('on'); });
+      if(!wasSubOn && sp){ sub.classList.add('on'); sp.classList.add('on'); }
+      return;
+    }
     var a = e.target.closest('a.dl'); if(!a) return;
     e.preventDefault();
     closeDrawer();
@@ -1554,7 +1631,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     if(searchIdx) return Promise.resolve(searchIdx);
     if(searchBusy) return searchPromise;
     searchBusy = true;
-    var files = ['bag','clothes','shoes','watch','jewelry','etc'];
+    var files = (META && META.groups && META.groups.length) ? META.groups.map(function(g){ return g.key; }) : ['bag','clothes','shoes','wallet','watch','jewelry','hat','belt'];
     searchPromise = Promise.all(files.map(function(k){
       return fetchJSON('data/s-' + k + '.json').catch(function(){ return []; });
     })).then(function(parts){
@@ -2260,7 +2337,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     return ''+
     '<div class="d-hdr">'+
       '<button class="ic" id="nfBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 5l-7 7 7 7"/></svg></button>'+
-      '<span class="logo">VIVID MARKET</span>'+
+      '<span class="logo">VIVID</span>'+
       '<div class="hdr-right"><span class="ic" aria-hidden="true" style="visibility:hidden"></span></div>'+
     '</div>'+
     '<div class="nf-body">'+
@@ -2382,18 +2459,33 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   }
 
   /* ---------------- catalog ---------------- */
+  var TOP_GROUPS = ['전체', '가방', '의류', '신발', '악세사리 외'];
+  var ACC_SUBS = ['지갑·파우치', '목걸이·반지·팔찌·브로치·귀걸이', '모자·머플러·장갑', '시계', '벨트·선글라스·키링'];
+  function isAccGroup(label){ return label === '악세사리 외' || ACC_SUBS.indexOf(label) >= 0; }
   function renderTabs(){
     if(!META) return;
-    var names = ['전체'].concat(META.groups.map(function(g){ return g.label; }));
-    tabsEl.innerHTML = names.map(function(g){
-      return '<button class="tab'+(state.group===g?' active':'')+'" data-group="'+esc(g)+'">'+esc(g)+'</button>';
+    var curTop = isAccGroup(state.group) ? '악세사리 외' : state.group;
+    tabsEl.innerHTML = TOP_GROUPS.map(function(g){
+      return '<button class="tab'+(curTop===g?' active':'')+'" data-group="'+esc(g)+'">'+esc(g)+'</button>';
     }).join('');
+    var subEl = el('subTabs');
+    if(subEl){
+      if(isAccGroup(state.group)){
+        subEl.classList.remove('hide');
+        subEl.innerHTML = ACC_SUBS.map(function(s){
+          return '<button class="tab'+(state.group===s?' active':'')+'" data-group="'+esc(s)+'">'+esc(s)+'</button>';
+        }).join('');
+      } else {
+        subEl.classList.add('hide');
+        subEl.innerHTML = '';
+      }
+    }
   }
   function renderCatMenu(){
     var menu = el('catMenu'); if(!menu || !META) return;
-    var names = ['전체'].concat(META.groups.map(function(g){ return g.label; }));
-    menu.innerHTML = names.map(function(n){
-      var on = (!state.cat && state.group === n) ? ' class="on"' : '';
+    var curTop = isAccGroup(state.group) ? '악세사리 외' : state.group;
+    menu.innerHTML = TOP_GROUPS.map(function(n){
+      var on = (!state.cat && curTop === n) ? ' class="on"' : '';
       return '<a href="#catalog" data-group="'+esc(n)+'"'+on+'>'+esc(n)+'</a>';
     }).join('');
   }
@@ -2622,6 +2714,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   }
   function selectGroup(label, cat){
     if(!META) return;
+    if(label === '악세사리 외' && !cat){ label = ACC_SUBS[0]; }
     if(state.mode === 'search' && !cat){
       /* 검색 중 대분류 탭은 '필터' — 검색어를 그대로 두고 그 안에서 좁힌다(2026-12-01 개선 #3) */
       state.sGroup = groupKeyOf(label);
@@ -2656,6 +2749,10 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     pushCatHash();   /* 2026-12-05 개선 #3: 카테고리 화면을 주소에 남긴다(#/c/지갑) */
   }
   tabsEl.addEventListener('click', function(e){
+    var t = e.target.closest('[data-group]'); if(!t) return;
+    selectGroup(t.dataset.group);
+  });
+  if(el('subTabs')) el('subTabs').addEventListener('click', function(e){
     var t = e.target.closest('[data-group]'); if(!t) return;
     selectGroup(t.dataset.group);
   });
@@ -2985,7 +3082,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   /* ---------------- 찜한 상품 한꺼번에 카톡 문의 ---------------- */
   function wishBulkText(){
     var list = wishShown();
-    var lines = ['비비드마켓 찜한 상품 문의 (' + list.length + '개)'];
+    var lines = ['비비드 찜한 상품 문의 (' + list.length + '개)'];
     list.forEach(function(p, i){
       lines.push((i+1) + '. ' + (p.n || '') + ' ' + productUrl(p));
     });
@@ -3302,8 +3399,9 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     var w = isWished(p.i);
     return ''+
     '<div class="d-hdr">'+
+      '<button class="ic" id="dMenu" aria-label="전체 카테고리 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'+
       '<button class="ic" id="dBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 5l-7 7 7 7"/></svg></button>'+
-      '<a class="logo" id="dLogo" href="#/" aria-label="홈으로">VIVID MARKET</a>'+
+      '<a class="logo" id="dLogo" href="#/" aria-label="홈으로">VIVID</a>'+
       '<div class="hdr-right">'+
         (ADMIN ? '<button class="ic adm-edit-ic" id="dEdit" aria-label="게시글 수정">수정</button>'+
                  '<button class="ic adm-move-ic" id="dMove" aria-label="게시판 이동">이동</button>'+
@@ -3419,6 +3517,9 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     }, {passive:true});
 
     el('dBack').addEventListener('click', closeDetail);
+    /* 2026-12-06 지은님: 상세 화면에서도 삼선(≡)으로 전체 카테고리 드로어를 연다 */
+    var dmenu = el('dMenu');
+    if(dmenu) dmenu.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); openDrawer(); });
     /* 2026-12-03 개선 #3: 상·하단 이전/다음 버튼 — 상세를 나가지 않고 앞·뒤 상품으로 */
     Array.prototype.forEach.call(detail.querySelectorAll('[data-dnav]'), function(b){
       if(b.hasAttribute('disabled')) return;
@@ -3964,8 +4065,8 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
      2026-12-02 지은님 승인: 손님 화면(목록·상세)에는 방문자 수·배지·위젯을 절대 띄우지 않고,
      ?admin=1 관리자 바에서만 [📊 방문자 통계]로 오늘·누적 방문자와 인기 상품 순위를 본다.
      - 저장: MantleDB(https://mantledb.sh) 익명 JSON 저장소의 원자적 증가(increment).
-         누적 namespace 'vividmarket-stat-k91x'            path 's' · 필드 visitors, p{상품코드}, src_*, loc_*
-         오늘 namespace 'vividmarket-stat-k91x-dYYYYMMDD'   path 's' · 필드 visitors, p{상품코드}, src_*, loc_*
+         누적 namespace '6vivid-stat-k91x'            path 's' · 필드 visitors, p{상품코드}, src_*, loc_*
+         오늘 namespace '6vivid-stat-k91x-dYYYYMMDD'   path 's' · 필드 visitors, p{상품코드}, src_*, loc_*
        날짜는 KST 기준이고 날마다 namespace 를 새로 써서 한 항목이 커지지 않게 한다.
      - 방문자는 세션(sessionStorage)당 1번, 상품 조회는 세션당 상품마다 1번 센다.
      - 유입 경로(src_insta·src_kakao·src_naver·src_direct·src_etc)도 방문과 같은 세션당 1번.
@@ -3975,12 +4076,12 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
      - API 실패·지연이 손님 브라우징을 막지 않도록 모든 요청은 비동기이고 실패는 조용히 무시한다.
      - ?admin=1 로 보는 지은님 본인 화면은 세지 않는다(통계는 손님 기준).
      - 2026-12-03 지은님 "구글봇 막아둬": 검색·미리보기 크롤러와 자동화 브라우저는 통계 집계에서 제외한다.
-         검색 수집 자체(index, follow 메타·robots.txt Allow·사이트맵)는 그대로 두고 '카운트'만 건너뛴다.
+         1번 비비드는 검색 노출 자체를 noindex·robots.txt Disallow 로 이미 막아 두었고, 여기서는 '카운트'만 건너뛴다.
      - 2026-12-05 지은님 "손님들이 몇시에 어떤 물건 봤는지 시간도 체크해줘": 상품을 볼 때마다(세션당 상품마다 1번)
          오늘 namespace 의 path 'l' 에 {HHMMSS_랜덤4: 상품코드} 한 칸을 PATCH(부분 병합)로 남긴다. 기존 기록은 건드리지 않는다.
          [📊 방문자 통계] 팝업의 '오늘 시간별 본 상품'에서 시각·상품명을 최신순으로 보고, 누르면 그 상품으로 이동한다. */
   var STAT_API = 'https://mantledb.sh/v2';
-  var STAT_NS = 'vividmarket-stat-k91x';
+  var STAT_NS = '6vivid-stat-k91x';
   var STAT_DAYKEY = (function(){ try{ return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0,10).replace(/-/g,''); }catch(e){ return ''; } })();
   var STAT_NS_DAY = STAT_NS + '-d' + STAT_DAYKEY;
   /* 자동화 브라우저·검색/미리보기 크롤러 판별. 'google' 한 단어로 거르면 Android Chrome 이나
@@ -5816,6 +5917,9 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     if(prev && prev.parentNode) prev.parentNode.removeChild(prev);
     var isShoes = (p.s === 'shoes');
     var imgs = (p.m || []).slice();
+    /* 2026-12-06 지은님 고정: 겉표지(카드·상세 상단·OG)는 cv 사진이다. 사진 순서(m)는 원 사이트 순서 그대로.
+       수정창의 [대표] 배지는 손님창 겉표지와 같은 사진에 붙는다(관리자창·손님창 일치). */
+    var cover0 = covOf(p), coverUrl = cover0;
     var orig = { n: String(p.n || ''), title: String(p.title || ''),
                  b: String(p.b || ''), z: String(p.z || ''), x: String(p.x || ''),
                  u: String(p.u || (isShoes ? SHOE_GUIDE : '')),
@@ -5842,7 +5946,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
           '<select id="axCat"></select>'+
           (isShoes ? '<label class="ax-lb" for="axGuide">신발 안내 문구<span class="ax-hint">상세 화면에 그대로 보입니다</span></label>'+
                      '<textarea id="axGuide" rows="3" spellcheck="false">'+esc(orig.u)+'</textarea>' : '')+
-          '<label class="ax-lb">사진 <span id="axImgN">'+imgs.length+'</span>컷<span class="ax-hint">번호를 고르면 그 순서로 이동 · 1번이 대표 · [맨앞] · × 빼기</span></label>'+
+          '<label class="ax-lb">사진 <span id="axImgN">'+imgs.length+'</span>컷<span class="ax-hint">번호는 상세 사진 순서 · [대표]가 겉표지 · [대표로] · × 빼기</span></label>'+
           '<div class="ax-imgs" id="axImgs"></div>'+
         '</div>'+
         '<div class="ax-msg" id="axMsg" role="status" aria-live="polite"></div>'+
@@ -5860,11 +5964,12 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
       box.innerHTML = imgs.map(function(u, k){
         var opts = '';
         for(var j=1;j<=imgs.length;j++){ opts += '<option value="'+j+'"'+(j === k+1 ? ' selected' : '')+'>'+j+'</option>'; }
-        return '<div class="ax-ph'+(k === 0 ? ' lead' : '')+'" data-ix="'+k+'">'+
+        var isCover = (u === coverUrl);
+        return '<div class="ax-ph'+(isCover ? ' lead' : '')+'" data-ix="'+k+'">'+
           '<select class="ax-ord" data-act="ord" aria-label="이 사진의 순서">'+opts+'</select>'+
           '<img src="'+esc(thumb(u))+'" alt="사진 '+(k+1)+'" loading="lazy" decoding="async" onerror="retryImg(this)">'+
-          (k === 0 ? '<span class="ax-lead">대표</span>'
-                   : '<button type="button" class="ax-pick" data-act="lead" aria-label="대표사진으로">맨앞</button>')+
+          (isCover ? '<span class="ax-lead">대표</span>'
+                   : '<button type="button" class="ax-pick" data-act="lead" aria-label="겉표지로">대표로</button>')+
           '<button type="button" class="ax-rm" data-act="rm" aria-label="사진 빼기">×</button>'+
         '</div>';
       }).join('');
@@ -5899,7 +6004,8 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
         if(imgs.length <= 1){ showToast('사진은 최소 1컷이 있어야 합니다'); return; }
         imgs.splice(ix, 1);
       } else if(act === 'lead'){
-        imgs.unshift(imgs.splice(ix, 1)[0]);
+        /* 겉표지만 바꾼다 — 상세 사진 순서(m)는 원 사이트 순서 그대로 둔다 */
+        coverUrl = imgs[ix];
       }
       msg('');
       renderImgs();
@@ -5935,6 +6041,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
       if(bv != null && bv !== orig.b) ch.b = bv;
       if(sv != null && sv !== orig.z) ch.z = sv;
       if(imgs.length !== orig.imgs.length || imgs.join('\n') !== orig.imgs.join('\n')){ ch.imgs = imgs.slice(); ch.cv = ''; }
+      else if(coverUrl && coverUrl !== cover0){ ch.cv = coverUrl; }
       /* 품목이 바뀌면 게시글을 그 게시판으로 옮기는 이동 경로까지 함께 실행한다 */
       var catChanged = !!(cv && cv !== orig.x);
       var newCat = null;
@@ -5979,7 +6086,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
   function adminEditRun(p, ch, onDone, onFail){
     var d = String(p.d || '').trim(), pid = String(p.i || '');
     var srcKey = (p.s === 'jewelry') ? 'jewelry' : (p.s || 'shoes');
-    var groupKey = (p.s === 'jewelry') ? 'watch' : (p.s || '');
+    var groupKey = (p.s || '');
     var changes = {};
     if(ch.n != null) changes.n = ch.n;
     if(ch.title != null) changes.title = ch.title;
@@ -6000,7 +6107,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
       return true;
     }
     var oldCover = covOf(p);
-    var newCover = (changes.m && changes.m[0]) || oldCover;
+    var newCover = changes.cv ? changes.cv : ((changes.m && changes.m[0]) || oldCover);
     var t0 = Date.now();
     adminMsg('저장 중…');
     showToast('저장 중…');
@@ -6174,7 +6281,7 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !m.hidden) qrCloseModal(); });
     /* 사이트 안의 모든 카톡 링크(상단 띠·히어로·공지·드로어·빈 검색·푸터·플로팅)를 한곳에서 잡는다 */
     document.addEventListener('click', function(e){
-      var a = e.target.closest ? e.target.closest('a[href*="pf.kakao.com"]') : null;
+      var a = e.target.closest ? e.target.closest('a[href*="qr.kakao.com"]') : null;
       if(!a || IS_MOBILE) return;
       e.preventDefault(); e.stopPropagation();
       qrOpen();
