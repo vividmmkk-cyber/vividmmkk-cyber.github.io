@@ -275,13 +275,13 @@
     <span class="idhint">아이디를 눌러도 선택됩니다</span>
   </section>
 
-  <button type="button" class="btn cta" id="mainBtn">
+  <a class="btn cta" id="mainBtn" href="kakaotalk://" role="button" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3.5" y="8.5" width="12" height="12" rx="2.6" stroke="#fff" stroke-width="1.7"/>
       <path d="M8.5 8.5V6.1A2.6 2.6 0 0 1 11.1 3.5h7.3A2.6 2.6 0 0 1 21 6.1v7.3a2.6 2.6 0 0 1-2.6 2.6h-2.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
     </svg>
-    아이디 복사하고 카톡 열기
-  </button>
+    <span>아이디 복사하고 카톡 열기</span>
+  </a>
   <button type="button" class="btn ghost" id="copyBtn">아이디만 복사하기</button>
 
   <p class="note">카카오톡이 자동으로 열리지 않으면, 복사된 아이디를 카카오톡에 붙여넣어 주세요.</p>
@@ -303,10 +303,23 @@
 <script>
 (function(){
   var KAKAO_ID = 'vivid078';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
   var mainBtn = document.getElementById('mainBtn');
   var copyBtn = document.getElementById('copyBtn');
   var toast   = document.getElementById('toast');
   var toastTimer = null, busy = false;
+
+  /* 1) 페이지가 뜨는 순간 링크 목적지를 확정한다.
+        클릭하는 순간 계산하거나 기다리지 않으므로 <a> 기본 이동이 곧바로 일어난다. */
+  if (isAndroid){
+    /* 안드로이드 크롬·인앱브라우저에서 카카오톡 앱을 여는 표준 Intent 스킴 */
+    mainBtn.setAttribute('href', 'intent://#Intent;scheme=kakaotalk;package=com.kakao.talk;end');
+  } else {
+    mainBtn.setAttribute('href', 'kakaotalk://');
+  }
 
   function showToast(msg){
     toast.innerHTML = msg;
@@ -336,7 +349,7 @@
 
     var ok = false;
     try{
-      if (navigator.userAgent.match(/ipad|iphone|ipod/i)){
+      if (isIOS){
         /* iOS 는 contentEditable + Range 선택이 있어야 execCommand('copy') 가 동작 */
         ta.contentEditable = 'true';
         ta.readOnly = false;
@@ -358,63 +371,38 @@
     return ok;
   }
 
-  function copyText(text){
-    return new Promise(function(resolve){
-      var settled = false;
-      function done(v){ if(!settled){ settled = true; resolve(v); } }
-
-      if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(text).then(function(){
-          done(true);
-        }).catch(function(){
-          done(legacyCopy(text));
-        });
-        /* 클립보드 API 가 응답 없이 멈추는 경우 대비 */
-        setTimeout(function(){
-          if(!settled){ settled = true; resolve(legacyCopy(text)); }
-        }, 600);
-      } else {
-        done(legacyCopy(text));
-      }
-    });
-  }
-
-  function openKakao(){
+  /* 클릭 제스처 안에서 '동기적으로' 복사한다. (async 로 기다리지 않는다)
+     execCommand 와 Clipboard API 를 함께 호출해 한쪽이 막혀도 다른 쪽이 살아남게 한다. */
+  function copyNow(text){
+    var ok = false;
+    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
     try{
-      window.location.href = 'kakaotalk://';
-    }catch(e){ /* 카톡이 없어도 조용히 무시 */ }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.catch) p.catch(function(){});
+      }
+    }catch(e){ /* 무시 */ }
+    return ok;
   }
 
-  function handleMain(){
+  var COPIED_MSG = '<span class="chk">✓</span> 아이디(vivid078)가 복사되었어요!<br>카톡 친구추가에 붙여넣어 주세요.';
+  var FAIL_MSG   = '아이디 복사가 안 되면 <b>vivid078</b> 을 길게 눌러 직접 복사해 주세요.';
+
+  /* 2) 메인 버튼: 복사는 지금 바로, preventDefault() 없이 <a> 기본 이동이 즉시 이어진다. */
+  mainBtn.addEventListener('click', function(){
     if (busy) return;
     busy = true;
-    copyText(KAKAO_ID).then(function(ok){
-      if (ok){
-        showToast('<span class="chk">✓</span> 아이디(vivid078)가 복사되었어요!<br>카톡 친구추가에 붙여넣어 주세요.');
-      } else {
-        showToast('아이디 복사가 안 되면 <b>vivid078</b> 을 길게 눌러 직접 복사해 주세요.');
-      }
-      /* 복사 직후 카카오톡 앱 열기 시도 (250ms) */
-      setTimeout(openKakao, 250);
-      setTimeout(function(){ busy = false; }, 900);
-    });
-  }
+    showToast(copyNow(KAKAO_ID) ? COPIED_MSG : FAIL_MSG);
+    setTimeout(function(){ busy = false; }, 700);
+  });
 
-  function handleCopyOnly(){
+  /* 3) 아이디만 복사 버튼 (이동 없음) */
+  copyBtn.addEventListener('click', function(){
     if (busy) return;
     busy = true;
-    copyText(KAKAO_ID).then(function(ok){
-      if (ok){
-        showToast('<span class="chk">✓</span> 아이디(vivid078)가 복사되었어요!<br>카톡 친구추가에 붙여넣어 주세요.');
-      } else {
-        showToast('아이디 복사가 안 되면 <b>vivid078</b> 을 길게 눌러 직접 복사해 주세요.');
-      }
-      setTimeout(function(){ busy = false; }, 700);
-    });
-  }
-
-  mainBtn.addEventListener('click', handleMain);
-  copyBtn.addEventListener('click', handleCopyOnly);
+    showToast(copyNow(KAKAO_ID) ? COPIED_MSG : FAIL_MSG);
+    setTimeout(function(){ busy = false; }, 700);
+  });
 })();
 </script>
 </body>
