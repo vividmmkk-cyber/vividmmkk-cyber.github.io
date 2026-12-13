@@ -537,6 +537,10 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 .chip.season-chip.active .n{color:rgba(255,255,255,.66)}
 .season-hint{align-self:center;font-size:9px;letter-spacing:.04em;color:#a9a9a9;white-space:nowrap}
 .season-hint.hide{display:none}
+/* 2026-12-13 개선 #3 (1번 비비드 9c638365와 동일): 모바일에서 홈 검색 안내문이 잘리지 않게 축약·축소 */
+@media(max-width:340px){
+  .is-form input::placeholder{font-size:10.5px;letter-spacing:-.01em}
+}
 
 /* ---------------- 최근 본 상품 ---------------- */
 .recent{padding:15px 0 2px;border-bottom:1px solid var(--line-soft)}
@@ -973,7 +977,7 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
   <section class="isearch" id="isearch" aria-label="상품 검색">
     <form class="is-form" id="isForm" role="search" autocomplete="off" action="#catalog">
       <span class="is-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
-      <input id="isQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="상품 검색어" placeholder="브랜드, 상품명, 상품번호, 초성 검색 (예: 샤넬, ㅅㄴ, 500756)">
+      <input id="isQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="상품 검색어" placeholder="브랜드 · 상품명 · 상품번호 검색">
       <button type="button" class="is-clear" id="isClear" aria-label="검색어 지우기">✕</button>
       <button type="submit" class="is-btn" id="isBtn">Search</button>
     </form>
