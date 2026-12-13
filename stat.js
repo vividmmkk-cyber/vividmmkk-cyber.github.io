@@ -18,7 +18,7 @@
   var NS = 'vividmarket-stat-k91x';
   var DAYKEY = (function () { try { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, ''); } catch (e) { return ''; } })();
   var NSD = NS + '-d' + DAYKEY;
-  var BOT_RE = /bot\b|crawl|spider|slurp|mediapartners|adsbot|bingpreview|yandex|baidu|duckduckbot|yeti|daumoa|daumcrawler|facebookexternalhit|kakaotalk-scrap|lighthouse|headlesschrome|phantomjs|puppeteer|playwright|google-inspectiontool|storebot-google|googleother|apis-google|feedfetcher-google|python-requests|go-http-client|google-read-aloud|duplexweb-google|google\s*web\s*light|google-safety|google-cloudvertexbot|page\s*speed|gtmetrix|pingdom|uptimerobot|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|bytespider|semrush|ahrefs|mj12bot|dotbot|petalbot|applebot|amazonbot|meta-externalagent|node-fetch|axios|curl|wget|httpie|scrapy|selenium|webdriver/i;
+  var BOT_RE = /bot\b|crawl|spider|slurp|mediapartners|adsbot|bingpreview|yandex|baidu|duckduckbot|yeti|daumoa|daumcrawler|facebookexternalhit|kakaotalk-scrap|lighthouse|googlebot|bingbot|headless|phantomjs|puppeteer|playwright|google-inspectiontool|storebot-google|googleother|apis-google|feedfetcher-google|python-requests|go-http-client|google-read-aloud|duplexweb-google|google\s*web\s*light|google-safety|google-cloudvertexbot|page\s*speed|gtmetrix|pingdom|uptimerobot|gptbot|oai-searchbot|chatgpt-user|claudebot|anthropic-ai|perplexitybot|bytespider|semrush|ahrefs|mj12bot|dotbot|petalbot|applebot|amazonbot|meta-externalagent|node-fetch|axios|curl|wget|httpie|scrapy|selenium|webdriver/i;
   var BOT = (function () {
     try {
       if (navigator.webdriver === true) return true;
