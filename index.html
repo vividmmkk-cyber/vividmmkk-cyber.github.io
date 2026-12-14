@@ -1142,14 +1142,14 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
 <script>
 (function(){
   "use strict";
-  var KAKAO = ['https://pf', 'kakao', 'com/_DwWnxl/chat'].join('.');
-  /* 2026-12-13: 카카오 채널 주소를 정적 소스에 두지 않는다. 조각을 이어 만든 주소를 붙인다(클릭·QR 모달 그대로). */
+  var KAKAO = ['https://vividmk', 'shop/kakao/'].join('.');
+  /* 2026-12-14: 상담 주소를 정적 소스에 그대로 두지 않는다. 조각을 이어 만든 /kakao/ 주소를 붙인다. */
   (function bindKakaoLinks(){
     var a = document.querySelectorAll('a[data-k="kakao"]');
     for(var i=0;i<a.length;i++){ a[i].setAttribute('href', KAKAO); }
   })();
-  /* PC에서 이 QR 링크는 카카오 소개 페이지로 넘어간다(2026-12-01 점검 #1).
-     모바일은 지금처럼 카카오톡으로 바로 보내고, PC는 화면에 뜨는 QR로 연결한다. */
+  /* 2026-12-14: 상담 링크는 비비드 문의 페이지(/kakao/)로 보낸다.
+     PC·모바일 모두 같은 페이지를 열고, QR 모달은 띄우지 않는다. */
   var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
   function qrOpen(){
     var m = document.getElementById('qrModal'); if(!m) return;
@@ -1163,8 +1163,7 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     setTimeout(function(){ if(!m.classList.contains('on')) m.hidden = true; }, 180);
   }
   function openKakao(){
-    if(IS_MOBILE){ window.open(KAKAO, '_blank'); return; }
-    qrOpen();
+    window.open(KAKAO, '_blank');
   }
   /* 신발 게시물 고정 안내 문구(지은님 지시 2026-11-29). data 상품의 `u` 값이 있으면 그 값을 쓴다. */
   var SHOE_GUIDE = ['사이즈35~40(225~250)', '40(250) 사이즈 특수제작 교환,환불×', '굽 높이 문의주세요'].join('\n');
@@ -9286,22 +9285,8 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     }
   }
 
-  /* ---------------- 카카오톡 QR 모달 (PC) ---------------- */
-  (function(){
-    var m = document.getElementById('qrModal');
-    if(!m) return;
-    var c = document.getElementById('qrClose');
-    if(c) c.addEventListener('click', qrCloseModal);
-    m.addEventListener('click', function(e){ if(e.target === m) qrCloseModal(); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !m.hidden) qrCloseModal(); });
-    /* 사이트 안의 모든 카톡 링크(상단 띠·히어로·공지·드로어·빈 검색·푸터·플로팅)를 한곳에서 잡는다 */
-    document.addEventListener('click', function(e){
-      var a = e.target.closest ? e.target.closest('a[href*="pf.kakao.com"]') : null;
-      if(!a || IS_MOBILE) return;
-      e.preventDefault(); e.stopPropagation();
-      qrOpen();
-    }, true);
-  })();
+  /* 2026-12-14: 카카오톡 상담은 비비드 문의 페이지(/kakao/)로 바로 연결한다.
+     PC에서 QR 모달을 띄우던 처리는 없앴다(모달 요소는 남겨 두되 쓰지 않는다). */
 
   /* 모든 관리자 함수 정의가 끝난 뒤에 띄운다 (위쪽 adminBar 초기화와 순서가 얽히지 않도록) */
   if(ADMIN) adminBoot();
