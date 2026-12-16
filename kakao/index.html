@@ -133,6 +133,53 @@
     word-break:keep-all;
   }
 
+  /* ── 전달받은 상품 문의 문구 카드 (2026-12-16 개선 #2) ── */
+  .msgcard{
+    margin:22px 0 0;
+    border:1px solid #e3e3e3;
+    border-left:3px solid var(--ink);
+    border-radius:14px;
+    background:#fff;
+    padding:16px 16px 15px;
+  }
+  .msgcard[hidden]{display:none;}
+  .msglabel{
+    display:block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.18em;
+    color:var(--muted);
+  }
+  .msgtext{
+    margin:9px 0 0;
+    font-size:14px;
+    line-height:1.62;
+    color:var(--ink);
+    font-weight:600;
+    white-space:pre-wrap;
+    word-break:break-word;
+    -webkit-user-select:all;
+    user-select:all;
+  }
+  .msghint{
+    margin:10px 0 0;
+    font-size:11.5px;
+    line-height:1.6;
+    color:var(--muted);
+    word-break:keep-all;
+  }
+  .btn.msgcopy{
+    margin-top:12px;
+    padding:13px 16px;
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--ink);
+    border-radius:12px;
+    font-weight:700;
+    font-size:14px;
+  }
+  .btn.msgcopy:active{background:var(--soft);}
+
   /* ── id card ── */
   .idcard{
     margin:26px 0 0;
@@ -325,6 +372,14 @@
     <p class="offer-sub">카카오톡 친구 추가하고 문의하면 1만원 할인해 드려요</p>
   </section>
 
+  <!-- 2026-12-16 개선 #2: 상품 상세에서 넘겨받은 문의 문구(?m=)를 아이디를 복사한 뒤에도 남겨 둔다 -->
+  <section class="msgcard" id="msgCard" hidden aria-label="전달할 상품 문의 문구">
+    <span class="msglabel">문의할 상품</span>
+    <p class="msgtext" id="msgText"></p>
+    <p class="msghint">아이디를 복사해도 이 문구는 지워지지 않습니다. 카톡 대화창에서 <b>[문의 문구 복사]</b>를 눌러 그대로 붙여넣어 주세요.</p>
+    <button type="button" class="btn msgcopy" id="msgCopy">문의 문구 복사</button>
+  </section>
+
   <section class="idcard" aria-label="카카오톡 아이디">
     <span class="idlabel">KAKAO ID</span>
     <span class="idvalue" id="kakaoId">vivid078</span>
@@ -440,6 +495,35 @@
     }catch(e){ /* 무시 */ }
     return ok;
   }
+
+  /* 2026-12-16 개선 #2: 상품 상세에서 보낸 문의 문구(?m=)를 화면에 남기고 다시 복사할 수 있게 한다.
+     아이디 복사(mainBtn·copyBtn)와 섞이지 않도록 문구 복사는 별도 버튼으로 둔다. */
+  var ASK_MSG = '';
+  try{
+    var mm = /[?&]m=([^&]*)/.exec(location.search || '');
+    if(mm) ASK_MSG = decodeURIComponent(mm[1].replace(/\+/g, ' ')).trim().slice(0, 400);
+  }catch(e){ ASK_MSG = ''; }
+  var msgCard = document.getElementById('msgCard');
+  var msgText = document.getElementById('msgText');
+  var msgCopy = document.getElementById('msgCopy');
+  if(ASK_MSG && msgCard && msgText){
+    msgText.textContent = ASK_MSG;
+    msgCard.hidden = false;
+    var ol = document.querySelector('ol.steps');
+    if(ol){
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="num">4</span><span class="txt">친구 추가 후 <b>문의 문구 복사</b>를 눌러 대화창에 붙여넣기</span>';
+      ol.appendChild(li);
+    }
+  }
+  if(msgCopy) msgCopy.addEventListener('click', function(){
+    if(!ASK_MSG || busy) return;
+    busy = true;
+    showToast(copyNow(ASK_MSG)
+      ? '<span class="chk">✓</span> 문의 문구가 복사되었어요!<br>카톡 대화창에 붙여넣어 주세요.'
+      : '복사가 안 되면 위 문의 문구를 길게 눌러 직접 복사해 주세요.');
+    setTimeout(function(){ busy = false; }, 700);
+  });
 
   var COPIED_MSG = '<span class="chk">✓</span> 아이디(vivid078)가 복사되었어요!<br>카톡 친구추가에 붙여넣어 주세요.';
   var FAIL_MSG   = '아이디 복사가 안 되면 <b>vivid078</b> 을 길게 눌러 직접 복사해 주세요.';
