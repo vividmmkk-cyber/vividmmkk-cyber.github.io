@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://vividmk.shop/sitemap.xml
+Sitemap: https://vividmk.shop/sitemap-models.xml
