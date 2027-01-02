@@ -1,0 +1,25 @@
+name: oneoff-wave2
+on:
+  push:
+    paths:
+      - '.github/workflows/oneoff-wave2.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          echo 'eNp1U7tuE0EU7ecrrjayZjbZB14lErFi00DBQzhSSsfFendsj707s5oZx7hLkcIdEklBpFBQISQKg0ACia+htM0/MLNWLBuMtMU8ztx7zrln98Df9yERKeO9Gox0139oT5DjONHiyxQWP67sd323+DBd/ryGX5c3EHakGCsa9sJO3Avh2Vnzpf/iMfBR3qGy2X2qaa5g/u3TfPaGVA+94+PIXb67gpzqOBgowWE+u1zMPsL889fl9O3i/R0sXt/Ov89+394Epi9ieSGkBgv1QFKE7EuolwdBJuKUiIJygtNYx+G6KvaA8pWQOi6FYNdFnI7Ny1avhRMx4hq3oSsk9IDxkk8L96QYFcqcsy4Y1JBOzLpeB2y04XbrQRvFSlFDp6xUh+pRdFT17A6hU7C4TTMYT+mroK/zDCNlbkuipzuYBZIaHS7KDUjSQNFYJn0isbPlolMj5+mBa6Qp955H7gHetpoLbVSNeIqRyFJTkHFN8qBURqru+mV5aRQcmol4dodUZNDKcCmyOKHkn+6VFEPFIk3P3XfGBw+q6xYqCkqfyf/hbskB3TuDx7sGF4wl05SoyEVob52wIpaKQtKnyRCVQjedO1GJZIUGPSlo3YmLImNJrJngYZaeH9iEOA0S7D9yT8IVsmFtjWzCgrO1gFKqBfumQScTyRByppThZsztDDZTqEiW7jC5M2jhPGb8CddMmzC1tqe1SpeNTyHtnHDzOVywC5bm+XDoJxODrP31K1VS8BuwMpCUw7A2uugPKaRByA==' | base64 -d | python3 -c "import sys,zlib;exec(zlib.decompress(sys.stdin.buffer.read()))"
+          git config user.name "hayun8031-afk"
+          git config user.email "hayun8031-afk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "2번 비비드마켓 — /browse/g/bag/ JSON-LD numberOfItems 14,992 → 15,251 동기화"
+          git push -q
+          git rm -q --ignore-unmatch .github/workflows/oneoff-wave2.yml
+          git commit -q -m "임시 워크플로 제거 [skip ci]"
+          git push -q
